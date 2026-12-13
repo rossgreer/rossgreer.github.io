@@ -514,7 +514,8 @@ nav {
 }
 
 details.policy,
-details.faq {
+details.faq,
+details.term {
   border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 0.75rem 1rem;
@@ -523,12 +524,14 @@ details.faq {
 }
 
 details.policy[open],
-details.faq[open] {
+details.faq[open],
+details.term[open] {
   background: var(--color-bg-alt);
 }
 
 details.policy summary,
-details.faq summary {
+details.faq summary,
+details.term summary {
   cursor: pointer;
   font-weight: 500;
   list-style: none;
@@ -537,12 +540,14 @@ details.faq summary {
 }
 
 details.policy summary::-webkit-details-marker,
-details.faq summary::-webkit-details-marker {
+details.faq summary::-webkit-details-marker,
+details.term summary::-webkit-details-marker {
   display: none;
 }
 
 details.policy summary::before,
-details.faq summary::before {
+details.faq summary::before,
+details.term summary::before {
   content: '+';
   position: absolute;
   left: 0;
@@ -553,24 +558,28 @@ details.faq summary::before {
 }
 
 details.policy[open] summary::before,
-details.faq[open] summary::before {
+details.faq[open] summary::before,
+details.term[open] summary::before {
   content: '−';
 }
 
 details.policy[open] summary,
-details.faq[open] summary {
+details.faq[open] summary,
+details.term[open] summary {
   margin-bottom: 0.5rem;
 }
 
 details.policy ul,
-details.faq ul {
+details.faq ul,
+details.term ul {
   list-style: disc;
   margin-left: 1.5rem;
   margin-bottom: 0.5rem;
 }
 
 details.policy li,
-details.faq li {
+details.faq li,
+details.term li {
   margin-bottom: 0.3rem;
 }
 
@@ -1117,4 +1126,9 @@ footer {
   .pq-nav {
     flex-wrap: wrap;
   }
+}
+
+/* Semester schedule drop-downs (CSE 195) */
+details.term .paper-list {
+  margin-top: 0.5rem;
 }
