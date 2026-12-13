@@ -1132,3 +1132,21 @@ footer {
 details.term .paper-list {
   margin-top: 0.5rem;
 }
+
+/* Per-unit reading list (CSE 164) */
+.reading-unit {
+  margin-bottom: 1.1rem;
+}
+
+.reading-unit-title {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.reading-unit-num {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-right: 0.35rem;
+}
