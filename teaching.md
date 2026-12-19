@@ -32,6 +32,10 @@ permalink: /teaching/
   <div class="course-title">EECS 290: EECS Seminar</div>
 </div>
 
+<div class="course">
+  <div class="course-title"><a href="{{ '/teaching/ascend' | relative_url }}">ASCEND Grad Cohort</a></div>
+</div>
+
 ## Textbook
 
 I co-authored [**Deep and Shallow: Machine Learning in Music and Audio**](https://www.routledge.com/Deep-and-Shallow-Machine-Learning-in-Music-and-Audio/Dubnov-Greer/p/book/9781032133911) with Shlomo Dubnov. The book introduces techniques in signal processing, machine learning, information theory, and representation learning, shown with applications to music and audio.
