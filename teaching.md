@@ -13,7 +13,7 @@ permalink: /teaching/
 </div>
 
 <div class="course">
-  <div class="course-title"><a href="{{ '/teaching/cse164' | relative_url }}">CSE 164 / EECS 264: Introduction to Intelligent Vehicles and Autonomous Driving</a></div>
+  <div class="course-title"><a href="{{ '/teaching/cse164' | relative_url }}">CSE 164 / EECS 264: Intelligent Vehicles and Autonomous Driving</a></div>
 </div>
 
 <div class="course">
