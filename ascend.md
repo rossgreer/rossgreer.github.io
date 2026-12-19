@@ -18,11 +18,6 @@ permalink: /teaching/ascend/
     <div class="qf-sub"><a href="mailto:rossgreer@ucmerced.edu">rossgreer@ucmerced.edu</a></div>
   </div>
   <div class="qf-card">
-    <div class="qf-label">When</div>
-    <div class="qf-value">Thursdays, 1:00 PM</div>
-    <div class="qf-sub">7 sessions &middot; 10 hours &middot; Jan&ndash;Apr 2027</div>
-  </div>
-  <div class="qf-card">
     <div class="qf-label">Who</div>
     <div class="qf-value">EECS M.S. &amp; Ph.D.</div>
     <div class="qf-sub">About 20 spots</div>
@@ -80,7 +75,7 @@ permalink: /teaching/ascend/
 
 <section id="schedule" class="syllabus-section">
   <h2>Full schedule</h2>
-  <p class="muted">All sessions are on Thursdays starting at 1:00 PM. Room to be announced.</p>
+  <p class="muted">Seven sessions on Thursdays, 10 hours in all, from January to April 2027. Room to be announced.</p>
   <div class="schedule-scroll">
   <table class="schedule-table">
     <thead>
