@@ -9,14 +9,6 @@ permalink: /teaching/
 ## UC Merced
 
 <div class="course">
-  <div class="course-title"><a href="{{ '/teaching/eecs270' | relative_url }}">EECS 270: Robot Algorithms</a></div>
-</div>
-
-<div class="course">
-  <div class="course-title"><a href="{{ '/teaching/cse185' | relative_url }}">CSE 185: Computer Vision</a></div>
-</div>
-
-<div class="course">
   <div class="course-title">CSE 100: Algorithm Design and Analysis</div>
 </div>
 
@@ -25,7 +17,15 @@ permalink: /teaching/
 </div>
 
 <div class="course">
+  <div class="course-title"><a href="{{ '/teaching/cse185' | relative_url }}">CSE 185: Computer Vision</a></div>
+</div>
+
+<div class="course">
   <div class="course-title"><a href="{{ '/teaching/cse195' | relative_url }}">CSE 195 / EECS 295: EECS Research</a></div>
+</div>
+
+<div class="course">
+  <div class="course-title"><a href="{{ '/teaching/eecs270' | relative_url }}">EECS 270: Robot Algorithms</a></div>
 </div>
 
 <div class="course">
@@ -34,7 +34,7 @@ permalink: /teaching/
 
 ## Textbook
 
-I co-authored [**Deep and Shallow: Machine Learning in Music and Audio**](https://www.routledge.com/Deep-and-Shallow-Machine-Learning-in-Music-and-Audio/Dubnov-Greer/p/book/9781032133911) with Shlomo Dubnov. The book introduces techniques in signal processing, machine learning fundamentals, and representation learning, shown with applications to music and audio.
+I co-authored [**Deep and Shallow: Machine Learning in Music and Audio**](https://www.routledge.com/Deep-and-Shallow-Machine-Learning-in-Music-and-Audio/Dubnov-Greer/p/book/9781032133911) with Shlomo Dubnov. The book introduces techniques in signal processing, machine learning, information theory, and representation learning, shown with applications to music and audio.
 
 ## UC San Diego
 
