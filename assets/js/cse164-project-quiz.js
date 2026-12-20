@@ -169,8 +169,9 @@
   // Questions. Each option adds points (w) to project areas.
   // ---------------------------------------------------------------------------
   var QUESTIONS = [
-    { id: 'focus', type: 'single',
-      prompt: 'Which part of a self-driving system pulls you in the most?',
+    { id: 'focus', type: 'rank',
+      prompt: 'Which parts of a self-driving system pull you in the most?',
+      sub: 'Click them in order, starting with your favorite. Rank as many as you like; click one again to remove it.',
       options: [
         { label: 'The people inside the car', hint: 'drivers, passengers, handoff', w: { dms_att: 3, dms_take: 3, dms_state: 3, cabin_pax: 3 } },
         { label: 'Seeing and understanding the world', hint: 'cameras, lidar, radar, audio', w: { p2d: 3, p3d: 3, fusion: 2, track: 2, openworld: 2, audio: 1 } },
@@ -181,9 +182,9 @@
         { label: 'What could go wrong', hint: 'safety, attacks, fairness', w: { safety: 3, robust: 3, ethics: 3, openworld: 1 } }
       ] },
 
-    { id: 'question', type: 'multi', max: 3,
+    { id: 'question', type: 'multi', max: 5,
       prompt: 'Which questions would you most like to answer?',
-      sub: 'Pick up to 3. This counts the most toward your match.',
+      sub: 'Pick up to 5. This counts the most toward your match.',
       options: [
         { label: 'Is the driver actually watching the road?', w: { dms_att: 5 } },
         { label: 'Is the driver ready to take back control right now?', w: { dms_take: 5 } },
@@ -211,9 +212,9 @@
         { label: 'Does the system work fairly and accessibly for everyone?', w: { ethics: 5 } }
       ] },
 
-    { id: 'data', type: 'multi', max: 2,
+    { id: 'data', type: 'multi', max: 4,
       prompt: 'What kind of data would you most enjoy working with?',
-      sub: 'Pick up to 2.',
+      sub: 'Pick up to 4.',
       options: [
         { label: 'Camera images and video', w: { p2d: 2, ped: 1, dms_att: 2, cabin_pax: 1, openworld: 1, c3d: 1, vlm: 1 } },
         { label: 'Lidar and 3D point clouds', w: { p3d: 2, loc: 2, c3d: 2, fusion: 1, track: 1 } },
@@ -226,8 +227,9 @@
         { label: 'Simulator logs and scenarios', w: { sim: 2, plan: 1, safety: 1 } }
       ] },
 
-    { id: 'where', type: 'single',
+    { id: 'where', type: 'multi', max: 3,
       prompt: 'Where would you like your project to happen?',
+      sub: 'Pick up to 3.',
       options: [
         { label: 'On a public benchmark dataset', hint: 'nuScenes, nuPlan, Argoverse', w: { p3d: 1, traj: 1, track: 1, plan: 1, fusion: 1, dosc: 1, vlm: 1 } },
         { label: 'Out on the UC Merced campus', hint: 'collecting real data', w: { c3d: 3, chd: 3, route: 2, ped: 2, loc: 1 } },
@@ -320,7 +322,7 @@
   var state = load() || freshState();
 
   function freshState() {
-    return { step: 0, profile: { name: '', email: '', level: '', size: '', mix: '', mates: '' }, answers: {}, picks: [], idea: '' };
+    return { step: 0, profile: { name: '', email: '', level: '', size: '', mix: '', mates: '' }, answers: {}, idea: '' };
   }
   function load() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
@@ -353,13 +355,18 @@
   function clean(s) { return String(s || '').replace(/[|\r\n\t]+/g, ' ').trim(); }
   function isGrad() { return state.profile.level === 'GR'; }
 
+  // For 'rank' questions, an option's weights are scaled by its position:
+  // 1st counts fully, then 3/4, 1/2, 1/4; anything ranked lower adds nothing.
+  var RANK_SCALE = [1, 0.75, 0.5, 0.25];
+
   function scores() {
     var s = {};
     AREAS.forEach(function (a) { s[a.id] = 0; });
     QUESTIONS.forEach(function (q) {
-      (state.answers[q.id] || []).forEach(function (i) {
+      (state.answers[q.id] || []).forEach(function (i, pos) {
         var w = q.options[i] && q.options[i].w;
-        if (w) Object.keys(w).forEach(function (k) { s[k] += w[k]; });
+        var scale = q.type === 'rank' ? (RANK_SCALE[pos] || 0) : 1;
+        if (w) Object.keys(w).forEach(function (k) { s[k] += w[k] * scale; });
       });
     });
     return s;
@@ -391,9 +398,6 @@
 
   function go(delta) {
     state.step = Math.max(0, Math.min(TOTAL - 1, state.step + delta));
-    if (state.step === TOTAL - 1 && !state.picksEdited) {
-      state.picks = ranked().slice(0, 3).map(function (r) { return r.id; });
-    }
     save();
     render();
     var top = document.getElementById('quiz');
@@ -461,35 +465,48 @@
     var sel = state.answers[q.id] || [];
     var err = el('div', { class: 'pq-error', role: 'alert' });
     var multi = q.type === 'multi';
-    var list = el('div', { class: 'pq-options' + (q.options.length > 9 ? ' pq-options-dense' : ''), role: multi ? 'group' : 'radiogroup', 'aria-label': q.prompt });
+    var rank = q.type === 'rank';
+    var list = el('div', { class: 'pq-options' + (q.options.length > 9 ? ' pq-options-dense' : ''), role: multi || rank ? 'group' : 'radiogroup', 'aria-label': q.prompt });
 
     q.options.forEach(function (o, i) {
-      var on = sel.indexOf(i) !== -1;
-      list.appendChild(el('button', {
+      var at = sel.indexOf(i);
+      var on = at !== -1;
+      var mark = rank
+        ? el('span', { class: 'pq-option-mark pq-rank-mark', 'aria-hidden': 'true', text: on ? String(at + 1) : '' })
+        : el('span', { class: 'pq-option-mark', 'aria-hidden': 'true' });
+      var attrs = {
         type: 'button', class: 'pq-option' + (on ? ' is-on' : ''),
-        role: multi ? 'checkbox' : 'radio', 'aria-checked': on ? 'true' : 'false',
         onclick: function () {
           var cur = (state.answers[q.id] || []).slice();
           var at = cur.indexOf(i);
-          if (!multi) {
+          if (!multi && !rank) {
             state.answers[q.id] = [i];
             save();
             go(1);
             return;
           }
           if (at !== -1) cur.splice(at, 1);
-          else if (cur.length < q.max) cur.push(i);
+          else if (rank || cur.length < q.max) cur.push(i);
           else { err.textContent = 'You can pick up to ' + q.max + '. Unselect one first.'; return; }
           state.answers[q.id] = cur;
           save();
           render();
         }
-      }, [el('span', { class: 'pq-option-mark', 'aria-hidden': 'true' }), el('span', { class: 'pq-option-text' }, [
+      };
+      if (rank) {
+        attrs['aria-pressed'] = on ? 'true' : 'false';
+        attrs['aria-label'] = o.label + (o.hint ? ' (' + o.hint + ')' : '') + (on ? ', ranked ' + (at + 1) : ', not ranked');
+      } else {
+        attrs.role = multi ? 'checkbox' : 'radio';
+        attrs['aria-checked'] = on ? 'true' : 'false';
+      }
+      list.appendChild(el('button', attrs, [mark, el('span', { class: 'pq-option-text' }, [
         el('span', { text: o.label }), o.hint ? el('span', { class: 'pq-option-hint', text: o.hint }) : null
       ])]));
     });
 
-    var counter = multi && q.max < 10 ? el('span', { class: 'pq-counter', text: sel.length + ' / ' + q.max + ' selected' }) : null;
+    var counter = multi && q.max < 10 ? el('span', { class: 'pq-counter', text: sel.length + ' / ' + q.max + ' selected' })
+      : rank ? el('span', { class: 'pq-counter', text: sel.length + ' / ' + q.options.length + ' ranked' }) : null;
 
     root.appendChild(el('div', { class: 'pq-card' }, [
       el('h3', { text: q.prompt }),
@@ -527,14 +544,13 @@
     var skillsQ = QUESTIONS.filter(function (q) { return q.id === 'skills'; })[0];
     var skills = (state.answers.skills || []).map(function (i) { return skillsQ.options[i].label; });
     var fields = [
-      'CSE164-QUIZ-v1',
+      'CSE164-QUIZ-v2',
       clean(p.name),
       clean(p.email),
       p.level,
       'size=' + p.size,
       'with=' + p.mix,
-      'picks=' + state.picks.join(','),
-      'cluster=' + (state.picks[0] ? AREA[state.picks[0]].cluster : ''),
+      'cluster=' + AREA[r[0].id].cluster,
       'top5=' + r.slice(0, 5).map(function (x) { return x.id + ':' + x.score; }).join(','),
       'skills=' + clean(skills.join('; ')),
       'mates=' + clean(p.mates),
@@ -549,7 +565,7 @@
     var wrap = el('div', { class: 'pq-card' });
 
     wrap.appendChild(el('h3', { text: 'Your best-matching project areas' }));
-    wrap.appendChild(el('p', { class: 'muted', text: 'Bars show how strongly your answers point to each area, relative to your top match.' }));
+    wrap.appendChild(el('p', { class: 'muted', text: 'These are broad areas, not assigned projects: the list of specific projects is still being put together, and you can always define your own. Bars show how strongly your answers point to each area, relative to your top match.' }));
     r.slice(0, 3).forEach(function (x, i) { wrap.appendChild(areaCard(AREA[x.id], i + 1, x.score, top)); });
 
     var more = el('details', { class: 'faq pq-more' }, [el('summary', { text: 'Also a good fit' })]);
@@ -560,29 +576,11 @@
     more.appendChild(ul);
     wrap.appendChild(more);
 
-    // Confirm picks
-    var err = el('div', { class: 'pq-error', role: 'alert' });
-    var picksBox = el('div', { class: 'pq-picks' });
-    [0, 1, 2].forEach(function (slot) {
-      var select = el('select', { 'aria-label': 'Choice ' + (slot + 1), onchange: function (e) { state.picks[slot] = e.target.value; state.picksEdited = true; save(); refreshCode(); } });
-      Object.keys(CLUSTERS).forEach(function (c) {
-        var og = el('optgroup', { label: CLUSTERS[c] });
-        AREAS.filter(function (a) { return a.cluster === c; }).forEach(function (a) {
-          var opt = el('option', { value: a.id, text: a.title });
-          if (state.picks[slot] === a.id) opt.selected = true;
-          og.appendChild(opt);
-        });
-        select.appendChild(og);
-      });
-      picksBox.appendChild(el('label', { class: 'pq-field' }, [el('span', { class: 'pq-field-label', text: ['First', 'Second', 'Third'][slot] + ' choice' }), select]));
-    });
-
-    var idea = el('textarea', { rows: '3', placeholder: 'A specific project you have in mind, a dataset you want to use, or an idea outside these areas.', oninput: function (e) { state.idea = e.target.value; save(); refreshCode(); } });
+    var idea = el('textarea', { rows: '3', placeholder: 'Describe a project of your own, a dataset you want to use, or an idea outside these areas.', oninput: function (e) { state.idea = e.target.value; save(); refreshCode(); } });
     idea.value = state.idea;
 
     var codeBox = el('textarea', { class: 'pq-code', rows: '4', readonly: 'readonly', 'aria-label': 'Your quiz code' });
     var copyBtn = el('button', { type: 'button', class: 'pq-btn pq-btn-ghost', onclick: function () {
-      if (!validPicks()) return;
       codeBox.select();
       var done = function () { copyBtn.textContent = 'Copied ✓'; setTimeout(function () { copyBtn.textContent = 'Copy code'; }, 2000); };
       if (navigator.clipboard) navigator.clipboard.writeText(codeBox.value).then(done, function () { document.execCommand('copy'); done(); });
@@ -594,26 +592,17 @@
     var right = el('div', { class: 'pq-nav-right' }, [copyBtn]);
     if (SUBMIT.formUrl && SUBMIT.entry) {
       right.appendChild(el('button', { type: 'button', class: 'pq-btn pq-btn-primary', onclick: function () {
-        if (!validPicks()) return;
         var url = SUBMIT.formUrl + '?usp=pp_url&entry.' + SUBMIT.entry + '=' + encodeURIComponent(buildCode());
         window.open(url, '_blank', 'noopener');
       } }, ['Submit →']));
     }
     submitRow.appendChild(right);
 
-    function validPicks() {
-      var p = state.picks;
-      var ok = p.length === 3 && p[0] && p[1] && p[2] && p[0] !== p[1] && p[1] !== p[2] && p[0] !== p[2];
-      err.textContent = ok ? '' : 'Please choose three different areas.';
-      return ok;
-    }
-    function refreshCode() { validPicks(); codeBox.value = buildCode(); }
+    function refreshCode() { codeBox.value = buildCode(); }
 
-    wrap.appendChild(el('h3', { class: 'pq-subhead', text: 'Confirm your top three' }));
-    wrap.appendChild(el('p', { class: 'muted', text: 'We filled these in from your results. Change them if your gut says otherwise; these are what we use to form teams.' }));
-    wrap.appendChild(picksBox);
-    wrap.appendChild(el('label', { class: 'pq-field' }, [el('span', { class: 'pq-field-label', text: 'Anything more specific? (optional)' }), idea]));
-    wrap.appendChild(err);
+    wrap.appendChild(el('h3', { class: 'pq-subhead', text: 'Define your own project' }));
+    wrap.appendChild(el('p', { class: 'muted', text: 'Choosing your own project is always an option. If you already have one in mind, describe it here.' }));
+    wrap.appendChild(el('label', { class: 'pq-field' }, [el('span', { class: 'pq-field-label', text: 'Your project idea (optional)' }), idea]));
 
     wrap.appendChild(el('h3', { class: 'pq-subhead', text: 'Submit' }));
     wrap.appendChild(el('p', { class: 'muted', text: SUBMIT.formUrl && SUBMIT.entry
