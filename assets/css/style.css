@@ -1161,3 +1161,25 @@ details.term .paper-list {
   color: var(--color-text-muted);
   margin-right: 0.35rem;
 }
+
+/* Grade weights by track (CSE 164) */
+.weights-table td:not(:first-child),
+.weights-table th:not(:first-child) {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.weights-table .weights-group td {
+  background: var(--color-bg-alt);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+.weights-table .weights-total td {
+  font-weight: 700;
+  border-top: 2px solid var(--color-text-muted);
+}
