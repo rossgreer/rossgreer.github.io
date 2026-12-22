@@ -165,6 +165,32 @@
   var AREA = {};
   AREAS.forEach(function (a) { AREA[a.id] = a; });
 
+  // Projects on the project ideas page (cse164-projects.html), by quiz area.
+  // Ids match the anchors on that page.
+  var PROJECTS_URL = '/teaching/cse164/projects/';
+  var PROJECTS = [
+    { id: 'roboracer-lap', title: 'Complete a lap with RoboRacer', fit: 'CSE 164', areas: ['race', 'loc'] },
+    { id: 'roboracer-agent', title: 'An AI agent that watches, debugs, and reprograms the RoboRacer', fit: 'EECS 264', areas: ['race', 'vlm', 'safety'] },
+    { id: 'ride-experience', title: 'A ride anyone can take alone', fit: 'Any track', areas: ['cabin_pax', 'ethics', 'vlm'] },
+    { id: 'ready-to-go', title: 'Is everyone ready to go? Cabin and driver monitoring', fit: 'Any track', areas: ['cabin_pax', 'dms_att', 'dms_take', 'dms_state'] },
+    { id: 'av-incident', title: 'AV incident investigation: what went wrong, and what would fix it?', fit: 'Any track', areas: ['safety', 'sim', 'openworld', 'robust'] },
+    { id: 'siren', title: 'Hear it before you see it', fit: 'Any track', areas: ['audio', 'fusion'] },
+    { id: 'campus-map', title: 'Map the UC Merced campus', fit: 'Any track', areas: ['c3d', 'chd', 'loc', 'route'] },
+    { id: 'crosswalk', title: 'Will they cross?', fit: 'Any track', areas: ['ped', 'traj'] },
+    { id: 'instructions', title: 'Drive where I tell you', fit: 'Any track', areas: ['dosc', 'vlm', 'plan', 'traj'] }
+  ];
+
+  function projectLinks(areaId) {
+    var found = PROJECTS.filter(function (p) { return p.areas.indexOf(areaId) !== -1; });
+    if (!found.length) return null;
+    return el('div', { class: 'pq-projects' }, [
+      el('strong', { text: 'Project ideas:' }),
+      el('ul', {}, found.map(function (p) {
+        return el('li', {}, [el('a', { href: PROJECTS_URL + '#' + p.id, text: p.title }), p.fit === 'Any track' ? null : ' (best fit: ' + p.fit + ')']);
+      }))
+    ]);
+  }
+
   // ---------------------------------------------------------------------------
   // Questions. Each option adds points (w) to project areas.
   // ---------------------------------------------------------------------------
@@ -534,7 +560,8 @@
       el('p', { text: a.blurb }),
       el('ul', { class: 'pq-examples' }, a.examples.map(function (x) { return el('li', { text: x }); })),
       el('p', { class: 'pq-resources' }, [el('strong', { text: 'Starting points: ' }), a.resources]),
-      isGrad() ? el('p', { class: 'pq-grad' }, [el('strong', { text: 'EECS 264 extension: ' }), a.grad]) : null
+      isGrad() ? el('p', { class: 'pq-grad' }, [el('strong', { text: 'EECS 264 extension: ' }), a.grad]) : null,
+      projectLinks(a.id)
     ]);
   }
 
@@ -565,7 +592,7 @@
     var wrap = el('div', { class: 'pq-card' });
 
     wrap.appendChild(el('h3', { text: 'Your best-matching project areas' }));
-    wrap.appendChild(el('p', { class: 'muted', text: 'These are broad areas, not assigned projects: the list of specific projects is still being put together, and you can always define your own. Bars show how strongly your answers point to each area, relative to your top match.' }));
+    wrap.appendChild(el('p', { class: 'muted', text: 'These are broad areas, not assigned projects. Where we have a specific project idea for an area, it is linked, and you can always define your own. Bars show how strongly your answers point to each area, relative to your top match.' }));
     r.slice(0, 3).forEach(function (x, i) { wrap.appendChild(areaCard(AREA[x.id], i + 1, x.score, top)); });
 
     var more = el('details', { class: 'faq pq-more' }, [el('summary', { text: 'Also a good fit' })]);
@@ -626,16 +653,25 @@
     Object.keys(CLUSTERS).forEach(function (c) {
       catalog.appendChild(el('h3', { text: CLUSTERS[c] }));
       AREAS.filter(function (a) { return a.cluster === c; }).forEach(function (a) {
-        catalog.appendChild(el('details', { class: 'faq' }, [
+        catalog.appendChild(el('details', { class: 'faq', id: 'area-' + a.id }, [
           el('summary', { text: a.title }),
           el('p', { text: a.blurb }),
           el('ul', {}, a.examples.map(function (x) { return el('li', { text: x }); })),
           el('p', { class: 'muted' }, [el('strong', { text: 'Starting points: ' }), a.resources]),
-          el('p', { class: 'muted' }, [el('strong', { text: 'EECS 264 extension: ' }), a.grad])
+          el('p', { class: 'muted' }, [el('strong', { text: 'EECS 264 extension: ' }), a.grad]),
+          projectLinks(a.id)
         ]));
       });
     });
   }
 
   render();
+
+  // Links from the project ideas page point at one area (#area-<id>): open it.
+  function openLinkedArea() {
+    var target = /^#area-\w+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    if (target) { target.open = true; target.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openLinkedArea);
+  openLinkedArea();
 })();

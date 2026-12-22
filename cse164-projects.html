@@ -1,0 +1,257 @@
+---
+layout: default
+title: CSE 164 / EECS 264 - Project Ideas
+permalink: /teaching/cse164/projects/
+---
+
+<div class="course-hero">
+  <div class="course-hero-eyebrow"><a href="{{ '/teaching/cse164/#project' | relative_url }}">&larr; CSE 164 / EECS 264</a></div>
+  <h1>Project ideas</h1>
+  <p class="course-hero-sub">CSE 164 / EECS 264 &middot; Semester project</p>
+</div>
+
+<section id="how" class="syllabus-section">
+  <p>These are starting points, not a fixed menu. Take one as written, change it, or propose your own. Each one gives you a question to test, first steps, and what to have ready for the milestone and final report.</p>
+  <p>Each project also shows how far to take it on your track. For Honors and EECS 264, your project needs something new, not only a working system. See the <a href="{{ '/teaching/cse164/#rubrics' | relative_url }}">rubrics</a>.</p>
+  <div class="staff-note pq-cta">
+    <span><strong>Not sure which fits you?</strong> The quiz matches you to project areas and points you back to ideas here.</span>
+    <a class="pq-btn pq-btn-primary" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}">Take the quiz &rarr;</a>
+  </div>
+
+  <div class="schedule-scroll">
+  <table class="schedule-table">
+    <thead><tr><th>Project</th><th>Best fit</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#roboracer-lap">Complete a lap with RoboRacer</a></td><td>CSE 164</td></tr>
+      <tr><td><a href="#roboracer-agent">An AI agent that watches, debugs, and reprograms the RoboRacer</a></td><td>EECS 264</td></tr>
+      <tr><td><a href="#ride-experience">A ride anyone can take alone</a></td><td>Any track</td></tr>
+      <tr><td><a href="#ready-to-go">Is everyone ready to go? Cabin and driver monitoring</a></td><td>Any track</td></tr>
+      <tr><td><a href="#av-incident">AV incident investigation: what went wrong, and what would fix it?</a></td><td>Any track</td></tr>
+      <tr><td><a href="#siren">Hear it before you see it</a></td><td>Any track</td></tr>
+      <tr><td><a href="#campus-map">Map the UC Merced campus</a></td><td>Any track</td></tr>
+      <tr><td><a href="#crosswalk">Will they cross?</a></td><td>Any track</td></tr>
+      <tr><td><a href="#instructions">Drive where I tell you</a></td><td>Any track</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="staff-note"><strong>Working with people or vehicles?</strong> Talk to the course staff before you record or test with anyone outside your team, and before you run anything on a physical car.</p>
+</section>
+
+<section id="roboracer" class="syllabus-section">
+  <h2>RoboRacer</h2>
+
+  <article class="project-card" id="roboracer-lap">
+    <div class="project-fit">CSE 164</div>
+    <h3>Complete a lap with RoboRacer</h3>
+    <p>Get a 1/10-scale autonomous car all the way around a track we build, with nobody touching the controls.</p>
+    <p><strong>Question to test:</strong> Which simple controller finishes laps more reliably: wall following or gap following?</p>
+    <h4>First steps</h4>
+    <ul class="clean-list">
+      <li>Drive the car in a RoboRacer simulator and plot its lidar scans.</li>
+      <li>Write an emergency-stop node first, and test it before anything else.</li>
+    </ul>
+    <p><strong>By the milestone:</strong> Clean laps in simulation, and the real car following one straight wall at low speed.</p>
+    <p><strong>For the final report:</strong> Repeated laps on the built track. Report completion rate, lap time, and collisions for each controller, and explain the failures.</p>
+    <h4>How far to take it</h4>
+    <ul class="clean-list">
+      <li><strong>CSE 164:</strong> Get one controller around the track reliably, and compare it against a second.</li>
+      <li><strong>CSE 164 Honors:</strong> Change the track (tighter turns, new obstacles) and test a modification of your own that helps the car adapt.</li>
+      <li><strong>EECS 264:</strong> Go past reactive control: map the track, localize, and follow an optimized racing line. Or take on the next project.</li>
+    </ul>
+    <p class="muted"><strong>Starting points:</strong> RoboRacer (formerly F1TENTH) course materials and simulator; ROS 2; Units 6 and 8.</p>
+    <p class="project-tags"><span class="muted">Quiz areas:</span> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-race">RoboRacer (Small-Scale Autonomous Racing)</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-loc">Localization, SLAM &amp; Registration</a></p>
+  </article>
+
+  <article class="project-card" id="roboracer-agent">
+    <div class="project-fit">EECS 264</div>
+    <h3>An AI agent that watches, debugs, and reprograms the RoboRacer</h3>
+    <p>Build an agentic AI system that watches the car through an external camera, works out what went wrong, edits the code, and tries again.</p>
+    <p><strong>Question to test:</strong> Does seeing the car from outside help an agent fix driving bugs faster than reading the onboard logs alone?</p>
+    <h4>First steps</h4>
+    <ul class="clean-list">
+      <li>Build a small set of known bugs, such as flipped steering, a bad gain, or a wrong lidar offset.</li>
+      <li>Track the car from a fixed overhead or trackside camera.</li>
+      <li>Set the safety rules: a speed cap, a human on the emergency stop, and a person approving each code change before it runs on the real car.</li>
+    </ul>
+    <p><strong>By the milestone:</strong> The full loop (observe, diagnose, patch, rerun) working in simulation on at least one bug.</p>
+    <p><strong>For the final report:</strong> Compare camera only, logs only, and both, across your bug set. Report fix rate, number of attempts, and new problems the agent introduced.</p>
+    <h4>How far to take it</h4>
+    <ul class="clean-list">
+      <li><strong>CSE 164:</strong> Build one piece of the loop: the external-camera tracker, or a tool that turns video of a run into a written diagnosis.</li>
+      <li><strong>CSE 164 Honors:</strong> Close the loop in simulation for a few bugs, and study when the diagnosis is wrong.</li>
+      <li><strong>EECS 264:</strong> The full system on the real car, with controlled comparisons and an analysis of how the agent fails.</li>
+    </ul>
+    <p class="muted"><strong>Starting points:</strong> RoboRacer simulator; a vision-language model with tool use; Units 8, 10, and 12.</p>
+    <p class="project-tags"><span class="muted">Quiz areas:</span> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-race">RoboRacer (Small-Scale Autonomous Racing)</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-vlm">Vision-Language Models for Driving</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-safety">Safety Evaluation &amp; Validation</a></p>
+  </article>
+</section>
+
+<section id="civic-progress" class="syllabus-section">
+  <h2>Civic Progress</h2>
+  <p>These two connect to UC Merced&rsquo;s work in the SAE CivicProgress Challenge on accessible transportation. Both can be done with a mock cabin or a parked car.</p>
+
+  <article class="project-card" id="ride-experience">
+    <div class="project-fit">Any track</div>
+    <h3>A ride anyone can take alone</h3>
+    <p>With no driver to ask, how does a rider know what the vehicle is doing, or tell it what they need? Design and test the in-ride interface for an accessible driverless shuttle, with wheelchair users in mind from the start.</p>
+    <p><strong>Question to test:</strong> Do riders finish key tasks more reliably when they can choose between voice, touch, and visual controls than with a touchscreen alone?</p>
+    <h4>First steps</h4>
+    <ul class="clean-list">
+      <li>Map the ride from boarding to exit, and list what a rider needs to know or do at each step.</li>
+      <li>Learn from people with lived experience early. Pretending to have a disability is not a substitute.</li>
+      <li>Set up a mock cabin from chairs, a tablet, and a speaker.</li>
+    </ul>
+    <p><strong>By the milestone:</strong> A clickable or voice-driven prototype covering three moments, such as departing, an unexpected stop, and arriving.</p>
+    <p><strong>For the final report:</strong> Test it with riders in the mock cabin. Report task success, time, errors, and what people said.</p>
+    <h4>How far to take it</h4>
+    <ul class="clean-list">
+      <li><strong>CSE 164:</strong> Build a prototype with at least two ways to interact, and compare them.</li>
+      <li><strong>CSE 164 Honors:</strong> Add a feature drawn from what riders told you, and test whether it helps.</li>
+      <li><strong>EECS 264:</strong> Build an interface that adapts to the rider or the situation, and evaluate it against a fixed one.</li>
+    </ul>
+    <p class="muted"><strong>Starting points:</strong> SAE CivicProgress Challenge themes; universal design principles; Units 11 and 13.</p>
+    <p class="project-tags"><span class="muted">Quiz areas:</span> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-cabin_pax">Passenger &amp; Occupant Monitoring</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-ethics">Fairness, Accessibility &amp; Trust</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-vlm">Vision-Language Models for Driving</a></p>
+  </article>
+
+  <article class="project-card" id="ready-to-go">
+    <div class="project-fit">Any track</div>
+    <h3>Is everyone ready to go? Cabin and driver monitoring</h3>
+    <p>A good driver looks back before pulling away. Build a camera system that does the same check. Pick the riders (seated, belted, settled) or the driver of a staffed shuttle (attentive and ready).</p>
+    <p><strong>Question to test:</strong> How often does the system say &ldquo;ready&rdquo; when someone is not, and which riders or conditions does it get wrong?</p>
+    <h4>First steps</h4>
+    <ul class="clean-list">
+      <li>Choose riders or driver, and write down exactly what &ldquo;ready&rdquo; means.</li>
+      <li>Start from a public in-cabin dataset or a pretrained pose model.</li>
+      <li>Record only consenting adults, in a parked car or a mock cabin.</li>
+    </ul>
+    <p><strong>By the milestone:</strong> A baseline that labels ready or not ready on a small test set, with a confusion matrix.</p>
+    <p><strong>For the final report:</strong> Test across lighting, clothing, camera angles, seating positions, and mobility aids. Treat a false &ldquo;ready&rdquo; as the costly error.</p>
+    <h4>How far to take it</h4>
+    <ul class="clean-list">
+      <li><strong>CSE 164:</strong> Adapt an existing model to one readiness check, and test it well.</li>
+      <li><strong>CSE 164 Honors:</strong> Combine several cues, and show which ones matter through ablations.</li>
+      <li><strong>EECS 264:</strong> Model uncertainty, so that the system knows when to ask instead of guess, or do the task with privacy-preserving sensing.</li>
+    </ul>
+    <p class="muted"><strong>Starting points:</strong> DMD, Drive&Act; Deo et al. (2019); Unit 11. This is a research prototype, not a certified safety check.</p>
+    <p class="project-tags"><span class="muted">Quiz areas:</span> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-cabin_pax">Passenger &amp; Occupant Monitoring</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-dms_att">Driver Attention &amp; Gaze</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-dms_take">Takeover Readiness &amp; Control Handoff</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-dms_state">Driver State: Drowsiness, Impairment &amp; Emotion</a></p>
+  </article>
+</section>
+
+<section id="safety" class="syllabus-section">
+  <h2>Safety</h2>
+
+  <article class="project-card" id="av-incident">
+    <div class="project-fit">Any track</div>
+    <h3>AV incident investigation: what went wrong, and what would fix it?</h3>
+    <p>Pick a real incident involving an automated vehicle, from the news or a viral Instagram or TikTok clip (Tesla, Waymo, Zoox, and others). Diagnose the likely cause, then engineer a system around it.</p>
+    <p><strong>Question to test:</strong> If your diagnosis is right, does your fix prevent the failure in a recreated scenario without causing new ones?</p>
+    <h4>First steps</h4>
+    <ul class="clean-list">
+      <li>Find a second source. Clips can be cropped, edited, or missing context, so look for official crash reports, company statements, or other footage.</li>
+      <li>Build a timeline that keeps what is known separate from what you are guessing.</li>
+      <li>List at least three possible causes across sensing, perception, prediction, planning, and human interaction, and the evidence for each.</li>
+    </ul>
+    <p><strong>By the milestone:</strong> The scenario recreated in simulation or with public data, with a baseline that shows a similar failure.</p>
+    <p><strong>For the final report:</strong> Your fix tested on the original scenario and on variations of it, including ordinary driving where it should stay out of the way.</p>
+    <h4>How far to take it</h4>
+    <ul class="clean-list">
+      <li><strong>CSE 164:</strong> Recreate one incident, and fix it with an existing method.</li>
+      <li><strong>CSE 164 Honors:</strong> Generalize from one incident to a family of similar scenarios, and test across them.</li>
+      <li><strong>EECS 264:</strong> Contribute a method, such as automatic scenario reconstruction from video or a runtime monitor for that class of failure.</li>
+    </ul>
+    <p class="muted"><strong>Starting points:</strong> NHTSA crash reports for automated vehicles; California DMV collision reports; CARLA; Units 1, 9, and 12. Never recreate an incident on a real road.</p>
+    <p class="project-tags"><span class="muted">Quiz areas:</span> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-safety">Safety Evaluation &amp; Validation</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-sim">Simulation &amp; Scenario Generation</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-openworld">Open-World &amp; Anomaly Detection</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-robust">Robustness &amp; Security</a></p>
+  </article>
+</section>
+
+<section id="more-starting-points" class="syllabus-section">
+  <h2>More starting points</h2>
+
+  <article class="project-card" id="siren">
+    <div class="project-fit">Any track</div>
+    <h3>Hear it before you see it</h3>
+    <p>Detect an approaching emergency vehicle by sound, and work out where it is coming from.</p>
+    <p><strong>Question to test:</strong> How much earlier can a car react with audio and video together than with video alone?</p>
+    <h4>First steps</h4>
+    <ul class="clean-list">
+      <li>Compute spectrograms of siren and traffic sounds from a public dataset.</li>
+      <li>Collect a few recordings of your own, using a speaker away from traffic.</li>
+    </ul>
+    <p><strong>By the milestone:</strong> A siren classifier tested on background noise it has not heard before.</p>
+    <p><strong>For the final report:</strong> Report accuracy against noise level and distance, plus the false-alarm rate on everyday sounds such as music.</p>
+    <h4>How far to take it</h4>
+    <ul class="clean-list">
+      <li><strong>CSE 164:</strong> Train and test a siren detector, then find what fools it.</li>
+      <li><strong>CSE 164 Honors:</strong> Add direction using two or more microphones.</li>
+      <li><strong>EECS 264:</strong> Fuse audio with video, and handle the case where one of them is missing or wrong.</li>
+    </ul>
+    <p class="muted"><strong>Starting points:</strong> UrbanSound8K, ESC-50; Unit 3.</p>
+    <p class="project-tags"><span class="muted">Quiz areas:</span> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-audio">Acoustic Perception</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-fusion">Multi-Sensor Fusion</a></p>
+  </article>
+
+  <article class="project-card" id="campus-map">
+    <div class="project-fit">Any track</div>
+    <h3>Map the UC Merced campus</h3>
+    <p>Turn photos, video, or lidar of one stretch of campus into a map that a vehicle or a pedestrian could use.</p>
+    <p><strong>Question to test:</strong> How accurate is your map compared with distances measured on the ground?</p>
+    <h4>First steps</h4>
+    <ul class="clean-list">
+      <li>Pick a small area, such as one road segment or crosswalk.</li>
+      <li>Measure a few real distances to use as ground truth.</li>
+    </ul>
+    <p><strong>By the milestone:</strong> A first reconstruction or lane-level map of the area, with its error measured.</p>
+    <p><strong>For the final report:</strong> A finished map put to use, for example for localization, an accessible route planner, or a simulator scene.</p>
+    <h4>How far to take it</h4>
+    <ul class="clean-list">
+      <li><strong>CSE 164:</strong> Build and validate one map with existing tools.</li>
+      <li><strong>CSE 164 Honors:</strong> Compare two capture or reconstruction methods, and explain the difference.</li>
+      <li><strong>EECS 264:</strong> Automate map creation or updating, and measure what the automation costs in accuracy.</li>
+    </ul>
+    <p class="muted"><strong>Starting points:</strong> COLMAP, Nerfstudio, Open3D, Lanelet2, OpenStreetMap; Units 5 and 6.</p>
+    <p class="project-tags"><span class="muted">Quiz areas:</span> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-c3d">3D Reconstruction of the UC Merced Campus</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-chd">HD Maps of Campus</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-loc">Localization, SLAM &amp; Registration</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-route">Campus Route Planner</a></p>
+  </article>
+
+  <article class="project-card" id="crosswalk">
+    <div class="project-fit">Any track</div>
+    <h3>Will they cross?</h3>
+    <p>Predict whether a pedestrian is about to step into the road, early enough for a car to respond.</p>
+    <p><strong>Question to test:</strong> Which cues help most, and how far ahead: position, body pose, gaze, or the surrounding scene?</p>
+    <h4>First steps</h4>
+    <ul class="clean-list">
+      <li>Explore a public pedestrian-intent dataset, and watch the hard cases yourself.</li>
+      <li>Build the simplest baseline: predict from position and speed only.</li>
+    </ul>
+    <p><strong>By the milestone:</strong> The baseline and one learned model, scored on the same split.</p>
+    <p><strong>For the final report:</strong> Report performance at several time horizons, and break down the errors by situation.</p>
+    <h4>How far to take it</h4>
+    <ul class="clean-list">
+      <li><strong>CSE 164:</strong> Reimplement an intent model, and compare it with the simple baseline.</li>
+      <li><strong>CSE 164 Honors:</strong> Add a cue of your own, and isolate its effect.</li>
+      <li><strong>EECS 264:</strong> Model how the pedestrian and the vehicle influence each other.</li>
+    </ul>
+    <p class="muted"><strong>Starting points:</strong> JAAD, PIE; Unit 7.</p>
+    <p class="project-tags"><span class="muted">Quiz areas:</span> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-ped">Pedestrian Behavior &amp; Interaction</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-traj">Vehicle Trajectory Prediction</a></p>
+  </article>
+
+  <article class="project-card" id="instructions">
+    <div class="project-fit">Any track</div>
+    <h3>Drive where I tell you</h3>
+    <p>Make a motion planner follow a passenger&rsquo;s spoken-style instruction, such as &ldquo;pull over behind the blue truck.&rdquo;</p>
+    <p><strong>Question to test:</strong> Does giving the model the instruction improve its predicted path, and for which kinds of instructions?</p>
+    <h4>First steps</h4>
+    <ul class="clean-list">
+      <li>Browse doScenes, and sort some of its instructions into types.</li>
+      <li>Run a trajectory baseline that ignores language.</li>
+    </ul>
+    <p><strong>By the milestone:</strong> A model that takes the instruction as input, compared with the version that does not.</p>
+    <p><strong>For the final report:</strong> Report results by instruction type, including instructions the car should refuse or question.</p>
+    <h4>How far to take it</h4>
+    <ul class="clean-list">
+      <li><strong>CSE 164:</strong> Add instructions to an existing model, and measure the change.</li>
+      <li><strong>CSE 164 Honors:</strong> Test vague, wrong, or unsafe instructions, and propose a way to handle them.</li>
+      <li><strong>EECS 264:</strong> Develop a new method, and enter it in the associated challenge.</li>
+    </ul>
+    <p class="muted"><strong>Starting points:</strong> doScenes, doPlan, nuScenes; Unit 10.</p>
+    <p class="project-tags"><span class="muted">Quiz areas:</span> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-dosc">doScenes / doPlan &amp; the Associated Challenge</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-vlm">Vision-Language Models for Driving</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-plan">Motion Planning on nuPlan / NAVSIM</a> <a class="project-tag" href="{{ '/teaching/cse164/project-quiz/' | relative_url }}#area-traj">Vehicle Trajectory Prediction</a></p>
+  </article>
+</section>
